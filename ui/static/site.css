@@ -1,0 +1,42 @@
+/* Styles specific to pallet labels. */
+.steps{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:1000px;margin:0 auto 4rem;background:var(--line);border:1px solid var(--line)}
+.steps div{background:#fff;padding:1.25rem}
+.steps strong{display:block;color:var(--accent);font-size:1.15rem}
+.label{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid #9aa5b0;border-radius:3px}
+.label .paper{fill:#fff}
+.label .frame{fill:none;stroke:#000}
+.label text{font-family:"Arial Narrow",Arial,sans-serif;font-weight:600;white-space:pre}
+.codes{list-style:none;margin:.75rem 0;padding:0;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.mono,textarea.mono{font-family:ui-monospace,Consolas,monospace}
+span.mono{overflow-wrap:anywhere}
+.notice{padding:.6rem .9rem;border-radius:8px;margin:.75rem 0;background:var(--warn-bg);color:var(--warn)}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.notice a{color:inherit}
+.card.next{border-left:5px solid var(--accent)}
+.scan{display:flex;gap:.75rem;align-items:end;flex-wrap:wrap}
+.scan .field{margin:0}
+.grow{flex:1 1 220px}
+.scan input{font-size:1.15rem}
+.take{display:flex;gap:.4rem;flex-wrap:nowrap}
+.take button{white-space:nowrap}
+.take input{width:8rem;min-width:0}
+.nowrap{white-space:nowrap}
+.under{margin:.75rem 0}
+.pre{white-space:pre-line}
+.history{margin:0;padding-left:1.1rem;overflow-wrap:anywhere}
+.history li{margin-bottom:.35rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;margin-bottom:.75rem}
+td input[type=checkbox]{width:1.2rem;height:1.2rem}
+pre{background:#eef1f4;padding:1rem;border-radius:8px;overflow:auto;margin:0}
+.sheet{display:flex;flex-wrap:wrap;gap:1rem}
+.sheet .label{max-width:none;width:100%;height:100%}
+.sheet .one{max-width:100%}
+@media print{
+.screen-only,.scan,.filters,details{display:none}
+.sheet{display:block}
+.sheet .one{max-width:none;break-after:page;overflow:hidden}
+.sheet .one:last-child{break-after:auto}
+.sheet .label{border:0;border-radius:0}
+main:has(.sheet){padding:0;max-width:none;margin:0}
+}

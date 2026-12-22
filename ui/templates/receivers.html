@@ -1,0 +1,4 @@
+{{define "content"}}{{$m := can $ "supervisor"}}
+<div class="page-head"><h1>Receivers</h1><div class="actions">{{if $m}}<a class="button" href="/receivers/new">Add receiver</a>{{end}}</div></div>
+<form method="get" class="filters">{{input .D.F "q" "Code, name or address" "search"}}<button type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Receiver</th><th>Address</th><th>Postal code</th><th>GLN</th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{if $m}}<a href="/receivers/{{.ID}}/edit">{{.Label}}</a>{{else}}{{.Label}}{{end}}{{if not .Active}} {{badge "muted" "Not in use"}}{{end}}</td><td class="pre">{{.Address}}</td><td>{{.Postal}}</td><td class="mono">{{.GLN}}</td></tr>{{else}}<tr><td colspan="4" class="empty">No receivers found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}{{end}}

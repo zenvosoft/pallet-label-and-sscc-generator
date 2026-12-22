@@ -1,0 +1,6 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>Settings</h1><form method="post" class="card">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{input $f "company" "Sender on the label" "text" "required" "maxlength=60"}}{{choose $f "format" "Label for the browser" .D.A "required"}}{{input $f "max_weight" "Heaviest pallet, kg" "number" "required" "min=1" "step=any"}}{{input $f "tolerance" "Weighed and calculated weight may differ by, %" "number" "required" "min=0.1" "step=any"}}{{input $f "practice_port" "Port of the practice printer, empty = off" "number" "min=1024" "max=65535"}}</div>
+{{textarea $f "address" "Address of the sender, one line each" "rows=3" "maxlength=300"}}
+{{checkbox $f "verify" "Load only pallets whose label was checked by a scan"}}
+<button type="submit">Save</button></form>{{end}}

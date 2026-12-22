@@ -1,0 +1,6 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1><form method="post" class="card">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{input $f "code" "Code" "text" "required" "maxlength=20"}}{{input $f "name" "Name" "text" "required" "maxlength=80"}}{{input $f "gtin" "GTIN of the case, 8 to 14 digits" "text" "required" "maxlength=20"}}{{input $f "cases" "Cases on a full pallet" "number" "required" "min=1"}}{{input $f "weight" "Gross weight of a case, kg, 0 = unknown" "number" "required" "min=0" "step=any"}}{{input $f "tare" "Empty pallet with film, kg" "number" "required" "min=0" "step=any"}}{{choose $f "date" "Date on the label" .D.A "required"}}</div>
+{{checkbox $f "lot" "A lot is needed"}}{{if .D.ID}}{{checkbox $f "active" "In use"}}{{end}}
+<p class="hint">Use the GTIN of what is counted on the pallet, usually the case and not the consumer unit in it.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/items">Cancel</a></div></form>{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>New pallets</h1>{{if not .D.Pools}}<p class="notice bad">There is no number range in use. A logistics manager has to add one.</p>{{end}}
+<form method="post" class="card">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{choose $f "item_id" "Item" .D.Items "required"}}{{input $f "lot" "Lot" "text" "maxlength=20"}}{{input $f "date" "Best before or expiry" "date"}}{{input $f "cases" "Cases on each pallet, empty = full" "number" "min=1"}}{{input $f "count" (printf "Pallets, at most %d" .D.Most) "number" "required" "min=1" (printf "max=%d" .D.Most)}}{{choose $f "pool_id" "Number range" .D.Pools "required"}}{{choose $f "partner_id" "Receiver, if known" .D.Partners}}{{input $f "order" "Order of the customer" "text" "maxlength=30"}}{{input $f "gross" "Weighed gross weight, kg, one pallet only" "number" "min=0" "step=any"}}{{input $f "place" "Place in the warehouse" "text" "maxlength=30"}}</div>
+<p class="hint">For a mixed pallet, start with its first item and add the others on the page of the pallet.</p>
+<div class="actions"><button type="submit">Give numbers</button><a class="button ghost" href="/pallets">Cancel</a></div></form>{{end}}

@@ -1,0 +1,3 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1><form method="post" class="card">{{csrf $}}{{formerror $f}}<div class="form-grid">{{choose $f "partner_id" "Receiver" .D.A "required"}}{{input $f "order" "Order of the customer" "text" "maxlength=30"}}{{input $f "vehicle" "Vehicle or carrier" "text" "maxlength=40"}}{{input $f "planned" "Planned pallets, 0 = open" "number" "required" "min=0" "max=1000"}}</div>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/shipments{{if .D.ID}}/{{.D.ID}}{{end}}">Cancel</a></div></form>{{end}}

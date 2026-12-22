@@ -1,0 +1,6 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1><form method="post" class="card">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{input $f "code" "Code" "text" "required" "maxlength=20"}}{{input $f "name" "Name on the label" "text" "required" "maxlength=60"}}{{input $f "postal" "Postal code for the barcode" "text" "maxlength=20"}}{{input $f "gln" "GLN, 13 digits" "text" "maxlength=13"}}</div>
+{{textarea $f "address" "Address on the label, one line each" "rows=4" "maxlength=300"}}{{if .D.ID}}{{checkbox $f "active" "In use"}}{{end}}
+<p class="hint">Labels that are printed already keep the old address. A small label full of barcodes has room for the name and the first line only.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/receivers">Cancel</a></div></form>{{end}}

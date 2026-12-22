@@ -1,0 +1,4 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1><form method="post" class="card">{{csrf $}}{{formerror $f}}<div class="form-grid">{{input $f "code" "Code" "text" "required" "maxlength=20"}}{{input $f "address" "Host and port, such as 192.168.1.60:9100" "text" "required" "maxlength=100"}}{{choose $f "format" "Label in the printer" .D.B "required"}}{{choose $f "dpi" "Resolution" .D.A "required"}}</div>
+{{checkbox $f "ask" "Ask for paper, ribbon and head before printing"}}{{if .D.ID}}{{checkbox $f "active" "In use"}}{{end}}<p class="hint">The printer must understand ZPL.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/printers">Cancel</a></div></form>{{end}}

@@ -1,0 +1,5 @@
+{{define "content"}}
+<style>@media print{@page{size:{{.D.W}}mm {{.D.H}}mm;margin:0}}</style>
+<div class="screen-only"><div class="page-head"><h1>{{.D.N}} {{if eq .D.N 1}}label{{else}}labels{{end}}</h1><div class="actions"><button type="button" data-print>Print</button><a class="button ghost" href="{{.D.Back}}">Back to the pallets</a></div></div>
+<p>In the print dialog choose the paper size {{.D.W}} x {{.D.H}} mm, a scale of 100 % and no margins. A smaller scale makes the bars too thin for a scanner.</p></div>
+<div class="sheet">{{range .D.Labels}}<div class="one" style="width:{{.MMW}}mm;height:{{.MMH}}mm">{{template "drawing" .}}</div>{{end}}</div>{{end}}

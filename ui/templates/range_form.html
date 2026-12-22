@@ -1,0 +1,5 @@
+{{define "content"}}{{$f := .D.F}}
+<h1>{{.D.Title}}</h1><form method="post" class="card">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{input $f "name" "Name" "text" "required" "maxlength=40"}}{{input $f "extension" "Extension digit, 0 to 9" "text" "required" "maxlength=1" "inputmode=numeric"}}{{input $f "prefix" "GS1 company prefix, 4 to 12 digits" "text" "required" "maxlength=12" "inputmode=numeric"}}{{input $f "next" "Next number" "number" "required" "min=0"}}</div>{{if .D.ID}}{{checkbox $f "active" "In use"}}{{end}}
+<p class="hint">Use only the company prefix that GS1 gave to your company. If another system has numbered pallets before, start above its last number or use another extension digit.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/ranges">Cancel</a></div></form>{{end}}
